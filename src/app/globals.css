@@ -128,3 +128,157 @@
     @apply font-sans;
   }
 }
+
+/* ── App Design System (DESIGN.md) ── */
+:root {
+  --color-bg:           #F5F7FA;
+  --color-surface:      #FFFFFF;
+  --color-surface-raised: #F5F7FA;
+  --color-brand-cyan:   #0099CC;
+  --color-brand-lime:   #6DBF00;
+  --color-brand-warm:   #FF5733;
+  --color-text:         #111827;
+  --color-text-muted:   #6B7280;
+  --color-border:       #E5E7EB;
+}
+[data-theme="dark"] {
+  --color-bg:           #0A0A0A;
+  --color-surface:      #141414;
+  --color-surface-raised: #1E1E1E;
+  --color-brand-cyan:   #00D4FF;
+  --color-brand-lime:   #CCFF00;
+  --color-brand-warm:   #FF6B35;
+  --color-text:         #F5F5F5;
+  --color-text-muted:   #666666;
+  --color-border:       #2A2A2A;
+}
+
+/* App mic pulse (uses --color-brand-cyan, distinct from landing page) */
+.app-mic-pulse::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid var(--color-brand-cyan);
+  animation: micPulse 1.4s ease-out infinite;
+  pointer-events: none;
+}
+
+/* ── Oratio Landing Page ── */
+[data-theme="light"] {
+  --bg:          #F8F9FB;
+  --surface:     #FFFFFF;
+  --surface2:    #F3F4F6;
+  --border:      rgba(0,0,0,0.08);
+  --text:        #0C0C0E;
+  --text-2:      #5A5A6E;
+  --text-3:      #9898AA;
+  --cyan:        #0099CC;
+  --cyan-dim:    rgba(0,153,204,0.15);
+  --lime:        #6DBF00;
+  --warm:        #FF5733;
+  --radius-card: 16px;
+}
+[data-theme="dark"] {
+  --bg:          #080809;
+  --surface:     #111113;
+  --surface2:    #18181B;
+  --border:      rgba(255,255,255,0.07);
+  --text:        #F0F0F4;
+  --text-2:      #8888A0;
+  --text-3:      #555568;
+  --cyan:        #00B8F5;
+  --cyan-dim:    rgba(0,184,245,0.12);
+  --lime:        #88E000;
+  --warm:        #FF6B35;
+  --radius-card: 16px;
+}
+
+html { scroll-behavior: smooth; }
+
+@keyframes micPulse {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  70%  { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes ctaGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,153,204,0.4); }
+  50%     { box-shadow: 0 0 0 10px rgba(0,153,204,0); }
+}
+@keyframes ow1 { 0%,100%{height:5px}  50%{height:22px} }
+@keyframes ow2 { 0%,100%{height:9px}  50%{height:30px} }
+@keyframes ow3 { 0%,100%{height:14px} 50%{height:8px}  }
+@keyframes ow4 { 0%,100%{height:7px}  50%{height:24px} }
+@keyframes ow5 { 0%,100%{height:11px} 50%{height:5px}  }
+@keyframes oSpin { to { transform: rotate(360deg); } }
+
+.o-page {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s, color 0.25s;
+  min-height: 100vh;
+}
+.o-page-max { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+.o-section { padding: 96px 0; }
+.o-section + .o-section { border-top: 1px solid var(--border); }
+
+.o-overline {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-2);
+}
+.o-overline::before {
+  content: ''; width: 20px; height: 1.5px;
+  background: var(--cyan); border-radius: 2px; display: block;
+}
+.o-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+.o-nav-scrolled {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+[data-theme="dark"] .o-nav-scrolled {
+  background: rgba(8,8,9,0.88);
+  backdrop-filter: blur(16px);
+}
+.o-mic-recording::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid var(--cyan);
+  animation: micPulse 1.4s ease-out infinite;
+  pointer-events: none;
+}
+.o-cta-hero { animation: ctaGlow 2.4s ease-in-out infinite; }
+.o-score-bar-fill { transition: width 700ms cubic-bezier(0.16,1,0.3,1); }
+
+.o-wave-bar { border-radius: 3px; background: var(--cyan); width: 3px; }
+.o-wave-bar:nth-child(1) { animation: ow1 0.8s  ease-in-out infinite; }
+.o-wave-bar:nth-child(2) { animation: ow2 0.9s  ease-in-out infinite 0.08s; }
+.o-wave-bar:nth-child(3) { animation: ow3 0.7s  ease-in-out infinite 0.04s; }
+.o-wave-bar:nth-child(4) { animation: ow4 1.0s  ease-in-out infinite 0.12s; }
+.o-wave-bar:nth-child(5) { animation: ow2 0.85s ease-in-out infinite 0.16s; }
+.o-wave-bar:nth-child(6) { animation: ow5 0.75s ease-in-out infinite; }
+.o-wave-bar:nth-child(7) { animation: ow1 0.95s ease-in-out infinite 0.1s; }
+
+.o-spin { animation: oSpin 0.85s linear infinite; }
+
+.o-dark-toggle {
+  width: 38px; height: 21px; border-radius: 999px;
+  background: var(--surface2); border: 1px solid var(--border);
+  cursor: pointer; position: relative; transition: background 0.2s;
+  flex-shrink: 0; appearance: none;
+}
+.o-dark-toggle.on { background: var(--cyan); border-color: var(--cyan); }
+.o-dark-toggle::before {
+  content: ''; width: 15px; height: 15px; border-radius: 50%;
+  background: #fff; position: absolute; top: 2px; left: 2px;
+  transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.o-dark-toggle.on::before { transform: translateX(17px); }
+
+.o-feedback-blur { filter: blur(5px); user-select: none; pointer-events: none; }
+.o-glow-orb {
+  position: absolute; border-radius: 50%; filter: blur(80px);
+  pointer-events: none; z-index: 0;
+}
